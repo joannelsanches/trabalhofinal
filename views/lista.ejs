@@ -1,29 +1,57 @@
 <%-include('../cabecalho2.ejs')%>
-<h1>Listagem dos Quartos</h1>
-<div>
-    <form method="post">
-        <input type="text" name="filtro" placeholder="Digite o número do quarto...">
-        <button type="submit" class="btn">Pesquisar</button>
-    </form>
-</div>
+<h1>Tipos de Quarto e Serviços Oferecidos</h1>
+
+<h2>Tipos de Quarto</h2>
 <table>
     <tr>
-        <td>Número</td>
-        <td>Andar</td>
-        <td>Capacidade</td>
-        <td>Diária</td>
-        <td>Tipo de Quarto</td>
+        <td>Nome</td>
+        <td>Descrição</td>
+        <td>Imagem</td>
     </tr>
-    <% for (const quarto of Quartos) { %>
-    <tr>
-        <td><%=quarto.numero%></td>
-        <td><%=quarto.andar%></td>
-        <td><%=quarto.capacidade%> pessoas</td>
-        <td>R$ <%=quarto.diaria%></td>
-        <td><%=quarto.tipquarto.nome%></td>
-        <td>
-        </td>
-    </tr>
+    <% // Supondo que você terá uma variável chamada TiposDeQuarto disponível aqui %>
+    <% if (typeof TiposDeQuarto !== 'undefined' && TiposDeQuarto.length > 0) { %>
+        <% for (const tipo of TiposDeQuarto) { %>
+        <tr>
+            <td><%=tipo.nome%></td>
+            <td><%=tipo.descricao%></td>
+            <td>
+                <% if (tipo.img) { %>
+                    <img src="<%=tipo.img%>" width="100" height="100" style="object-fit: cover;">
+                <% } else { %>
+                    Sem imagem
+                <% } %>
+            </td>
+        </tr>
+        <% } %>
+    <% } else { %>
+        <tr>
+            <td colspan="3">Nenhum tipo de quarto encontrado.</td>
+        </tr>
     <% } %>
 </table>
+
+<hr>
+
+<h2>Serviços Oferecidos</h2>
+<table>
+    <tr>
+        <td>Nome do Serviço</td>
+        <td>Descrição</td>
+    </tr>
+    <% // Supondo que você terá uma variável chamada Servicos disponível aqui %>
+    <% if (typeof Servicos !== 'undefined' && Servicos.length > 0) { %>
+        <% for (const servico of Servicos) { %>
+        <tr>
+            <td><%=servico.nome%></td>
+            <td><%=servico.descricao%></td>
+        </tr>
+        <% } %>
+    <% } else { %>
+        <tr>
+            <td colspan="2">Nenhum serviço encontrado.</td>
+        </tr>
+    <% } %>
+</table>
+
+
 <%-include('../rodape.ejs')%>
