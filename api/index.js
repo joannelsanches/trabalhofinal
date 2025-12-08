@@ -8,7 +8,8 @@ import ClienteRoutes from '../routes/ClienteRoutes.js'; // rotas externas
 import QuartoRoutes from '../routes/QuartoRoutes.js'; // rotas externas
 import TipquartoRoutes from '../routes/TipquartoRoutes.js';
 import ContratoRoutes from '../routes/ContratoRoutes.js';
-import ServicoRoutes from '../routes/ServicoRoutes.js'
+import ServicoRoutes from '../routes/ServicoRoutes.js';
+import ListaRoutes from '../routes/ListaRoutes.js';
 
 
 const app = express();
@@ -31,6 +32,7 @@ app.use(QuartoRoutes)
 app.use(TipquartoRoutes)
 app.use(ContratoRoutes)
 app.use(ServicoRoutes)
+app.use(ListaRoutes)
 app.use(routes)
 app.listen(3001)
 // Exporta o handler compatível com Vercel
