@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quartos e Serviços</title>
+    <title>Hotel Paradise - Nossos Quartos e Serviços</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -20,7 +20,7 @@
             --light: #ecf0f1;
             --dark: #2c3e50;
             --success: #27ae60;
-            --warning: #f39c12;
+            --gold: #f1c40f;
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             --radius: 10px;
         }
@@ -54,7 +54,7 @@
         }
 
         .logo i {
-            color: #f1c40f;
+            color: var(--gold);
             margin-right: 10px;
         }
 
@@ -70,113 +70,122 @@
             font-weight: 300;
         }
 
-        /* Filtros */
-        .filter-section {
+        /* Navegação */
+        .main-nav {
             background: white;
-            padding: 25px;
+            padding: 15px 0;
+            margin-bottom: 30px;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            margin-bottom: 30px;
+        }
+
+        .nav-links {
             display: flex;
+            justify-content: center;
+            list-style: none;
             flex-wrap: wrap;
             gap: 20px;
-            justify-content: space-between;
-            align-items: center;
         }
 
-        .filter-group {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .search-box {
-            position: relative;
-            flex-grow: 1;
-            max-width: 400px;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 20px 12px 45px;
-            border: 2px solid #ddd;
-            border-radius: 50px;
-            font-size: 16px;
-            transition: all 0.3s;
-        }
-
-        .search-box input:focus {
-            outline: none;
-            border-color: var(--secondary);
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-        }
-
-        .search-box i {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #7f8c8d;
-        }
-
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
             font-weight: 600;
-            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 50px;
             transition: all 0.3s;
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            justify-content: center;
             gap: 8px;
         }
 
-        .btn-primary {
+        .nav-links a:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
             background-color: var(--secondary);
             color: white;
         }
 
-        .btn-primary:hover {
-            background-color: #2980b9;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
-        }
-
-        .btn-success {
-            background-color: var(--success);
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
             color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: var(--radius);
+            margin-bottom: 50px;
         }
 
-        .btn-success:hover {
-            background-color: #219653;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background-color: var(--gold);
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            background-color: #f7dc6f;
         }
 
         /* Seções */
         .section-title {
-            font-size: 1.8rem;
+            font-size: 2rem;
             color: var(--primary);
-            margin: 40px 0 25px;
-            padding-bottom: 10px;
+            margin: 50px 0 30px;
+            padding-bottom: 15px;
             border-bottom: 3px solid var(--secondary);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 15px;
         }
 
         .section-title i {
             color: var(--secondary);
         }
 
+        .section-intro {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
         /* Cards Container */
         .cards-container {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 25px;
-            margin-bottom: 50px;
+            gap: 30px;
+            margin-bottom: 70px;
         }
 
         /* Card de Quarto */
@@ -197,8 +206,9 @@
         }
 
         .room-image {
-            height: 220px;
+            height: 250px;
             overflow: hidden;
+            position: relative;
         }
 
         .room-image img {
@@ -212,17 +222,29 @@
             transform: scale(1.05);
         }
 
+        .room-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--accent);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
         .room-content {
-            padding: 25px;
+            padding: 30px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
         }
 
         .room-title {
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             color: var(--primary);
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -231,62 +253,65 @@
         .room-price {
             background-color: var(--secondary);
             color: white;
-            padding: 5px 15px;
+            padding: 8px 20px;
             border-radius: 50px;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
         }
 
         .room-description {
             color: #666;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             flex-grow: 1;
+            line-height: 1.7;
         }
 
         .room-features {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .feature {
             background-color: var(--light);
-            padding: 5px 12px;
+            padding: 8px 15px;
             border-radius: 50px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 8px;
         }
 
         .feature i {
             color: var(--secondary);
         }
 
-        .room-actions {
-            display: flex;
-            gap: 10px;
+        .room-cta {
             margin-top: auto;
         }
 
-        .btn-small {
-            padding: 8px 15px;
-            font-size: 0.9rem;
-            border-radius: 5px;
-            flex-grow: 1;
-            text-align: center;
-            text-decoration: none;
+        .btn-book {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
 
-        .btn-edit {
-            background-color: var(--warning);
-            color: white;
-        }
-
-        .btn-delete {
-            background-color: var(--accent);
-            color: white;
+        .btn-book:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
         }
 
         /* Card de Serviço */
@@ -295,12 +320,13 @@
             border-radius: var(--radius);
             overflow: hidden;
             box-shadow: var(--shadow);
-            padding: 25px;
+            padding: 30px;
             transition: transform 0.3s, box-shadow 0.3s;
             display: flex;
             flex-direction: column;
             height: 100%;
             border-top: 5px solid var(--success);
+            position: relative;
         }
 
         .service-card:hover {
@@ -311,87 +337,204 @@
         .service-header {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .service-icon {
-            width: 60px;
-            height: 60px;
+            width: 70px;
+            height: 70px;
             background-color: rgba(39, 174, 96, 0.1);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 15px;
+            margin-right: 20px;
             flex-shrink: 0;
         }
 
         .service-icon i {
-            font-size: 1.8rem;
+            font-size: 2rem;
             color: var(--success);
         }
 
         .service-title {
-            font-size: 1.3rem;
+            font-size: 1.5rem;
             color: var(--primary);
             margin-bottom: 5px;
         }
 
         .service-price {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--success);
         }
 
         .service-description {
             color: #666;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             flex-grow: 1;
+            line-height: 1.7;
         }
 
-        .service-availability {
+        .service-details {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 20px;
-            color: #7f8c8d;
-            font-size: 0.9rem;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #555;
         }
 
-        .available {
-            color: var(--success);
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-item i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        .service-cta {
+            text-align: center;
+        }
+
+        .btn-info {
+            padding: 12px 25px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-info:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+        }
+
+        /* Destaques */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .highlight-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .highlight-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-text {
+            color: #666;
+            line-height: 1.6;
         }
 
         /* Footer */
         footer {
             background-color: var(--primary);
             color: white;
-            text-align: center;
-            padding: 30px 20px;
+            padding: 60px 20px 30px;
             border-radius: var(--radius) var(--radius) 0 0;
-            margin-top: 40px;
+            margin-top: 70px;
         }
 
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin: 20px 0;
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
         }
 
-        .footer-links a {
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .footer-column p {
             color: #bdc3c7;
-            text-decoration: none;
-            transition: color 0.3s;
+            margin-bottom: 15px;
+            line-height: 1.6;
         }
 
-        .footer-links a:hover {
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: var(--gold);
+            margin-top: 3px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
         }
 
         .copyright {
-            margin-top: 20px;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
             color: #95a5a6;
             font-size: 0.9rem;
         }
@@ -401,36 +544,32 @@
             .cards-container {
                 grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
         }
 
         @media (max-width: 768px) {
-            .filter-section {
+            .nav-links {
                 flex-direction: column;
-                align-items: stretch;
+                align-items: center;
+                gap: 10px;
             }
             
-            .search-box {
-                max-width: 100%;
+            .nav-links a {
+                width: 100%;
+                justify-content: center;
             }
             
             .cards-container {
                 grid-template-columns: 1fr;
             }
             
-            .room-actions {
-                flex-direction: column;
-            }
-            
-            .btn-small {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 480px) {
             .room-title {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                gap: 15px;
             }
             
             .room-price {
@@ -446,27 +585,60 @@
                 margin-right: 0;
                 margin-bottom: 15px;
             }
+            
+            .hero {
+                padding: 50px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
         }
 
-        /* Mensagem quando não há dados */
-        .no-data {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 50px 20px;
-            background: white;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .hotel-name {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .room-image {
+                height: 200px;
+            }
         }
 
-        .no-data i {
-            font-size: 3rem;
-            color: #bdc3c7;
-            margin-bottom: 15px;
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .no-data p {
-            color: #7f8c8d;
-            font-size: 1.2rem;
+        .room-card, .service-card, .highlight-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .room-card:nth-child(2), .service-card:nth-child(2), .highlight-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .room-card:nth-child(3), .service-card:nth-child(3), .highlight-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .room-card:nth-child(4), .service-card:nth-child(4), .highlight-card:nth-child(4) {
+            animation-delay: 0.3s;
         }
     </style>
 </head>
@@ -477,336 +649,395 @@
                 <i class="fas fa-hotel"></i>
             </div>
             <h1 class="hotel-name">Hotel Paradise</h1>
-            <p class="hotel-slogan">Conforto e excelência em hospedagem</p>
+            <p class="hotel-slogan">Conforto, Luxo e Experiências Inesquecíveis</p>
         </div>
     </header>
 
-    <div class="container">
-        <!-- Seção de Filtros -->
-        <div class="filter-section">
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Buscar quartos ou serviços...">
-            </div>
-            <div class="filter-group">
-                <button class="btn btn-primary" id="filterRooms">
-                    <i class="fas fa-bed"></i> Quartos
-                </button>
-                <button class="btn btn-primary" id="filterServices">
-                    <i class="fas fa-concierge-bell"></i> Serviços
-                </button>
-                <button class="btn btn-primary" id="showAll">
-                    <i class="fas fa-eye"></i> Mostrar Todos
-                </button>
-            </div>
-            <a href="#" class="btn btn-success">
-                <i class="fas fa-plus"></i> Adicionar Item
-            </a>
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#quartos"><i class="fas fa-bed"></i> Nossos Quartos</a></li>
+                <li><a href="#servicos"><i class="fas fa-concierge-bell"></i> Serviços</a></li>
+                <li><a href="#destaques"><i class="fas fa-star"></i> Destaques</a></li>
+                <li><a href="#contato"><i class="fas fa-phone"></i> Contato</a></li>
+                <li><a href="#" class="btn"><i class="fas fa-calendar-check"></i> Reservar Agora</a></li>
+            </ul>
         </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Descubra o Conforto Perfeito para Sua Estadia</h2>
+            <p>No Hotel Paradise, cada detalhe é pensado para oferecer a melhor experiência em hospedagem. De quartos luxuosos a serviços exclusivos, temos tudo para tornar sua viagem inesquecível.</p>
+            <a href="#quartos" class="btn">
+                <i class="fas fa-arrow-down"></i> Conheça Nossos Quartos
+            </a>
+        </section>
 
         <!-- Seção de Quartos -->
-        <h2 class="section-title">
-            <i class="fas fa-bed"></i> Tipos de Quartos
-        </h2>
-        
-        <div class="cards-container" id="roomsContainer">
-            <!-- Card 1 -->
-            <div class="room-card" data-category="room">
-                <div class="room-image">
-                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Quarto Standard">
+        <section id="quartos">
+            <h2 class="section-title">
+                <i class="fas fa-bed"></i> Nossos Quartos
+            </h2>
+            <p class="section-intro">
+                Oferecemos uma variedade de acomodações projetadas para atender às necessidades de todos os tipos de viajantes. 
+                Desde viagens de negócios até férias em família, temos o quarto ideal para você.
+            </p>
+            
+            <div class="cards-container">
+                <!-- Card 1 -->
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Quarto Standard">
+                        <div class="room-badge">Mais Popular</div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-title">
+                            <h3>Quarto Standard</h3>
+                            <span class="room-price">R$ 299/noite</span>
+                        </div>
+                        <p class="room-description">
+                            Perfeito para viagens de negócios ou lazer, nosso quarto Standard oferece conforto e praticidade. 
+                            Com decoração moderna e todos os recursos necessários para uma estadia agradável.
+                        </p>
+                        <div class="room-features">
+                            <span class="feature"><i class="fas fa-user"></i> 2 pessoas</span>
+                            <span class="feature"><i class="fas fa-wifi"></i> WiFi grátis</span>
+                            <span class="feature"><i class="fas fa-tv"></i> TV 40"</span>
+                            <span class="feature"><i class="fas fa-snowflake"></i> Ar-condicionado</span>
+                            <span class="feature"><i class="fas fa-coffee"></i> Cafeteira</span>
+                            <span class="feature"><i class="fas fa-shower"></i> Banheiro privativo</span>
+                        </div>
+                        <div class="room-cta">
+                            <button class="btn-book">
+                                <i class="fas fa-calendar-check"></i> Reservar Agora
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <div class="room-content">
-                    <div class="room-title">
-                        <h3>Quarto Standard</h3>
-                        <span class="room-price">R$ 299/noite</span>
-                    </div>
-                    <p class="room-description">
-                        Quarto aconchegante ideal para viagens de negócios ou lazer. Inclui cama queen size, mesa de trabalho e vista para a cidade.
-                    </p>
-                    <div class="room-features">
-                        <span class="feature"><i class="fas fa-user"></i> 2 pessoas</span>
-                        <span class="feature"><i class="fas fa-wifi"></i> WiFi grátis</span>
-                        <span class="feature"><i class="fas fa-tv"></i> TV 40"</span>
-                        <span class="feature"><i class="fas fa-snowflake"></i> Ar-condicionado</span>
-                    </div>
-                    <div class="room-actions">
-                        <a href="#" class="btn-small btn-edit"><i class="fas fa-edit"></i> Editar</a>
-                        <a href="#" class="btn-small btn-delete"><i class="fas fa-trash"></i> Excluir</a>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Card 2 -->
-            <div class="room-card" data-category="room">
-                <div class="room-image">
-                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Suíte Master">
+                <!-- Card 2 -->
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="Suíte Master">
+                        <div class="room-badge">Luxo</div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-title">
+                            <h3>Suíte Master</h3>
+                            <span class="room-price">R$ 599/noite</span>
+                        </div>
+                        <p class="room-description">
+                            Experimente o luxo em sua forma mais pura. Nossa Suíte Master oferece espaço generoso, 
+                            varanda privativa com vista panorâmica e serviços exclusivos para uma estadia verdadeiramente especial.
+                        </p>
+                        <div class="room-features">
+                            <span class="feature"><i class="fas fa-user"></i> 4 pessoas</span>
+                            <span class="feature"><i class="fas fa-wine-glass-alt"></i> Frigobar completo</span>
+                            <span class="feature"><i class="fas fa-hot-tub"></i> Hidromassagem</span>
+                            <span class="feature"><i class="fas fa-umbrella-beach"></i> Vista para o mar</span>
+                            <span class="feature"><i class="fas fa-concierge-bell"></i> Serviço de mordomo</span>
+                            <span class="feature"><i class="fas fa-bath"></i> Banheira de hidromassagem</span>
+                        </div>
+                        <div class="room-cta">
+                            <button class="btn-book">
+                                <i class="fas fa-calendar-check"></i> Reservar Agora
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <div class="room-content">
-                    <div class="room-title">
-                        <h3>Suíte Master</h3>
-                        <span class="room-price">R$ 599/noite</span>
-                    </div>
-                    <p class="room-description">
-                        Espaçosa suíte com sala separada, varanda privativa e vista panorâmica para o mar. Inclui hidromassagem e serviço de mordomo.
-                    </p>
-                    <div class="room-features">
-                        <span class="feature"><i class="fas fa-user"></i> 4 pessoas</span>
-                        <span class="feature"><i class="fas fa-wine-glass-alt"></i> Frigobar</span>
-                        <span class="feature"><i class="fas fa-hot-tub"></i> Hidromassagem</span>
-                        <span class="feature"><i class="fas fa-umbrella-beach"></i> Vista mar</span>
-                    </div>
-                    <div class="room-actions">
-                        <a href="#" class="btn-small btn-edit"><i class="fas fa-edit"></i> Editar</a>
-                        <a href="#" class="btn-small btn-delete"><i class="fas fa-trash"></i> Excluir</a>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Card 3 -->
-            <div class="room-card" data-category="room">
-                <div class="room-image">
-                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1174&q=80" alt="Quarto Familiar">
-                </div>
-                <div class="room-content">
-                    <div class="room-title">
-                        <h3>Quarto Familiar</h3>
-                        <span class="room-price">R$ 459/noite</span>
+                <!-- Card 3 -->
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=1174&q=80" alt="Quarto Familiar">
                     </div>
-                    <p class="room-description">
-                        Amplo quarto perfeito para famílias, com duas camas de casal e uma de solteiro. Inclui área de recreação para crianças.
-                    </p>
-                    <div class="room-features">
-                        <span class="feature"><i class="fas fa-user"></i> 5 pessoas</span>
-                        <span class="feature"><i class="fas fa-gamepad"></i> Video-game</span>
-                        <span class="feature"><i class="fas fa-utensils"></i> Micro-ondas</span>
-                        <span class="feature"><i class="fas fa-baby"></i> Berço disponível</span>
-                    </div>
-                    <div class="room-actions">
-                        <a href="#" class="btn-small btn-edit"><i class="fas fa-edit"></i> Editar</a>
-                        <a href="#" class="btn-small btn-delete"><i class="fas fa-trash"></i> Excluir</a>
+                    <div class="room-content">
+                        <div class="room-title">
+                            <h3>Quarto Familiar</h3>
+                            <span class="room-price">R$ 459/noite</span>
+                        </div>
+                        <p class="room-description">
+                            Espaço amplo e confortável ideal para famílias. Com múltiplas camas, área de recreação 
+                            e comodidades pensadas especialmente para o conforto de adultos e crianças.
+                        </p>
+                        <div class="room-features">
+                            <span class="feature"><i class="fas fa-user"></i> 5 pessoas</span>
+                            <span class="feature"><i class="fas fa-gamepad"></i> Video-game</span>
+                            <span class="feature"><i class="fas fa-utensils"></i> Micro-ondas</span>
+                            <span class="feature"><i class="fas fa-baby"></i> Berço disponível</span>
+                            <span class="feature"><i class="fas fa-child"></i> Área kids</span>
+                            <span class="feature"><i class="fas fa-couch"></i> Sala de estar</span>
+                        </div>
+                        <div class="room-cta">
+                            <button class="btn-book">
+                                <i class="fas fa-calendar-check"></i> Reservar Agora
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- Seção de Destaques -->
+        <section id="destaques">
+            <h2 class="section-title">
+                <i class="fas fa-star"></i> Por que Escolher o Hotel Paradise?
+            </h2>
+            
+            <div class="highlights">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-thumbs-up"></i>
+                    </div>
+                    <h3 class="highlight-title">Excelência em Serviço</h3>
+                    <p class="highlight-text">Nossa equipe está sempre pronta para superar suas expectativas e garantir uma estadia perfeita.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="highlight-title">Localização Privilegiada</h3>
+                    <p class="highlight-text">Situado no coração da cidade, com fácil acesso a atrações turísticas, restaurantes e shopping centers.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="highlight-title">Segurança Total</h3>
+                    <p class="highlight-text">Sistema de segurança 24h, cofre no quarto e monitoramento para sua tranquilidade.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="highlight-title">Certificado de Qualidade</h3>
+                    <p class="highlight-text">Reconhecido com o prêmio "Excelência em Hospedagem" por 3 anos consecutivos.</p>
+                </div>
+            </div>
+        </section>
 
         <!-- Seção de Serviços -->
-        <h2 class="section-title">
-            <i class="fas fa-concierge-bell"></i> Serviços do Hotel
-        </h2>
-        
-        <div class="cards-container" id="servicesContainer">
-            <!-- Card 1 -->
-            <div class="service-card" data-category="service">
-                <div class="service-header">
-                    <div class="service-icon">
-                        <i class="fas fa-utensils"></i>
+        <section id="servicos">
+            <h2 class="section-title">
+                <i class="fas fa-concierge-bell"></i> Nossos Serviços
+            </h2>
+            <p class="section-intro">
+                Além de acomodações confortáveis, oferecemos uma gama completa de serviços para tornar sua estadia ainda mais especial. 
+                Tudo pensado para seu conforto e conveniência.
+            </p>
+            
+            <div class="cards-container">
+                <!-- Card 1 -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div>
+                            <h3 class="service-title">Café da Manhã Buffet</h3>
+                            <div class="service-price">R$ 45/pessoa</div>
+                        </div>
                     </div>
-                    <div>
-                        <h3 class="service-title">Café da Manhã Buffet</h3>
-                        <div class="service-price">R$ 45/pessoa</div>
+                    <p class="service-description">
+                        Inicie seu dia com nosso buffet completo, que inclui frutas frescas da estação, pães artesanais, 
+                        bolos caseiros, frios selecionados, sucos naturais e uma variedade de opções quentes preparadas diariamente.
+                    </p>
+                    <div class="service-details">
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Horário: 6h às 11h</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Disponível todos os dias</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-child"></i>
+                            <span>Crianças até 5 anos: grátis</span>
+                        </div>
+                    </div>
+                    <div class="service-cta">
+                        <button class="btn-info">
+                            <i class="fas fa-info-circle"></i> Mais Informações
+                        </button>
                     </div>
                 </div>
-                <p class="service-description">
-                    Buffet completo com frutas frescas, pães, bolos, frios, sucos naturais e opções quentes. Servido das 6h às 11h.
-                </p>
-                <div class="service-availability">
-                    <i class="fas fa-clock"></i>
-                    <span>Disponível diariamente</span>
-                    <i class="fas fa-check-circle available"></i>
-                </div>
-                <div class="room-actions">
-                    <a href="#" class="btn-small btn-edit"><i class="fas fa-edit"></i> Editar</a>
-                    <a href="#" class="btn-small btn-delete"><i class="fas fa-trash"></i> Excluir</a>
-                </div>
-            </div>
 
-            <!-- Card 2 -->
-            <div class="service-card" data-category="service">
-                <div class="service-header">
-                    <div class="service-icon">
-                        <i class="fas fa-spa"></i>
+                <!-- Card 2 -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <div>
+                            <h3 class="service-title">Spa & Bem-Estar</h3>
+                            <div class="service-price">A partir de R$ 180</div>
+                        </div>
                     </div>
-                    <div>
-                        <h3 class="service-title">Spa & Massagem</h3>
-                        <div class="service-price">R$ 180/sessão</div>
+                    <p class="service-description">
+                        Relaxe e renove suas energias com nossos tratamentos exclusivos de spa. Massagens terapêuticas, 
+                        tratamentos faciais e corporais realizados por profissionais especializados.
+                    </p>
+                    <div class="service-details">
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Horário: 9h às 21h</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Agendamento necessário</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-users"></i>
+                            <span>Pacotes para casais disponíveis</span>
+                        </div>
+                    </div>
+                    <div class="service-cta">
+                        <button class="btn-info">
+                            <i class="fas fa-info-circle"></i> Ver Tratamentos
+                        </button>
                     </div>
                 </div>
-                <p class="service-description">
-                    Relaxe com nossos tratamentos de spa e massagens terapêuticas. Inclui sauna, hidromassagem e aromaterapia.
-                </p>
-                <div class="service-availability">
-                    <i class="fas fa-clock"></i>
-                    <span>Agendamento necessário</span>
-                    <i class="fas fa-check-circle available"></i>
-                </div>
-                <div class="room-actions">
-                    <a href="#" class="btn-small btn-edit"><i class="fas fa-edit"></i> Editar</a>
-                    <a href="#" class="btn-small btn-delete"><i class="fas fa-trash"></i> Excluir</a>
-                </div>
-            </div>
 
-            <!-- Card 3 -->
-            <div class="service-card" data-category="service">
-                <div class="service-header">
-                    <div class="service-icon">
-                        <i class="fas fa-swimming-pool"></i>
+                <!-- Card 3 -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-swimming-pool"></i>
+                        </div>
+                        <div>
+                            <h3 class="service-title">Área de Lazer</h3>
+                            <div class="service-price">Acesso gratuito</div>
+                        </div>
                     </div>
-                    <div>
-                        <h3 class="service-title">Piscina com Bar</h3>
-                        <div class="service-price">Acesso gratuito</div>
+                    <p class="service-description">
+                        Desfrute de nossa piscina aquecida, academia completa e área de relaxamento. 
+                        Bar aquático com drinks especiais e petiscos disponível durante todo o dia.
+                    </p>
+                    <div class="service-details">
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Piscina: 8h às 22h</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>Academia: 6h às 23h</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-cocktail"></i>
+                            <span>Bar aquático: 10h às 20h</span>
+                        </div>
                     </div>
-                </div>
-                <p class="service-description">
-                    Desfrute de nossa piscina aquecida com bar aquático. Serviço de drinks e petiscos disponível durante todo o dia.
-                </p>
-                <div class="service-availability">
-                    <i class="fas fa-clock"></i>
-                    <span>Das 8h às 22h</span>
-                    <i class="fas fa-check-circle available"></i>
-                </div>
-                <div class="room-actions">
-                    <a href="#" class="btn-small btn-edit"><i class="fas fa-edit"></i> Editar</a>
-                    <a href="#" class="btn-small btn-delete"><i class="fas fa-trash"></i> Excluir</a>
+                    <div class="service-cta">
+                        <button class="btn-info">
+                            <i class="fas fa-info-circle"></i> Conhecer Área
+                        </button>
+                    </div>
                 </div>
             </div>
-
-            <!-- Card 4 -->
-            <div class="service-card" data-category="service">
-                <div class="service-header">
-                    <div class="service-icon">
-                        <i class="fas fa-shuttle-van"></i>
-                    </div>
-                    <div>
-                        <h3 class="service-title">Transfer Aeroporto</h3>
-                        <div class="service-price">R$ 80/trecho</div>
-                    </div>
-                </div>
-                <p class="service-description">
-                    Serviço de transfer confortável do aeroporto para o hotel e vice-versa. Veículo com capacidade para até 8 pessoas.
-                </p>
-                <div class="service-availability">
-                    <i class="fas fa-clock"></i>
-                    <span>24 horas com agendamento</span>
-                    <i class="fas fa-check-circle available"></i>
-                </div>
-                <div class="room-actions">
-                    <a href="#" class="btn-small btn-edit"><i class="fas fa-edit"></i> Editar</a>
-                    <a href="#" class="btn-small btn-delete"><i class="fas fa-trash"></i> Excluir</a>
-                </div>
-            </div>
-        </div>
+        </section>
     </div>
 
-    <footer>
+    <footer id="contato">
         <div class="container">
-            <div class="logo">
-                <i class="fas fa-hotel"></i>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Hotel Paradise</h3>
+                    <p>Oferecendo experiências memoráveis em hospedagem desde 2005. Conforto, qualidade e atendimento excepcional em cada detalhe.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Av. Paulista, 1000<br>Bela Vista, São Paulo - SP</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>(11) 3456-7890</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>reservas@hotelparadise.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Recepção 24 horas</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <p><a href="#quartos" style="color: #bdc3c7; text-decoration: none;">Nossos Quartos</a></p>
+                    <p><a href="#servicos" style="color: #bdc3c7; text-decoration: none;">Serviços</a></p>
+                    <p><a href="#" style="color: #bdc3c7; text-decoration: none;">Promoções</a></p>
+                    <p><a href="#" style="color: #bdc3c7; text-decoration: none;">Eventos</a></p>
+                    <p><a href="#" style="color: #bdc3c7; text-decoration: none;">Galeria de Fotos</a></p>
+                </div>
             </div>
-            <p class="hotel-name">Hotel Paradise</p>
-            <div class="footer-links">
-                <a href="#"><i class="fas fa-phone"></i> (11) 3456-7890</a>
-                <a href="#"><i class="fas fa-envelope"></i> contato@hotelparadise.com</a>
-                <a href="#"><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - São Paulo</a>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Hotel Paradise. Todos os direitos reservados. | Desenvolvido com <i class="fas fa-heart" style="color: #e74c3c;"></i> para seu conforto</p>
             </div>
-            <p class="copyright">
-                &copy; 2023 Hotel Paradise. Todos os direitos reservados.
-            </p>
         </div>
     </footer>
 
     <script>
-        // Filtro por categoria (Quartos ou Serviços)
-        document.getElementById('filterRooms').addEventListener('click', function() {
-            filterByCategory('room');
-            updateActiveButton(this);
-        });
-
-        document.getElementById('filterServices').addEventListener('click', function() {
-            filterByCategory('service');
-            updateActiveButton(this);
-        });
-
-        document.getElementById('showAll').addEventListener('click', function() {
-            showAll();
-            updateActiveButton(this);
-        });
-
-        // Filtro por busca
-        document.getElementById('searchInput').addEventListener('input', function() {
-            const searchTerm = this.value.toLowerCase();
-            const allCards = document.querySelectorAll('.room-card, .service-card');
-            
-            allCards.forEach(card => {
-                const title = card.querySelector('h3').textContent.toLowerCase();
-                const description = card.querySelector('.room-description, .service-description').textContent.toLowerCase();
-                
-                if (title.includes(searchTerm) || description.includes(searchTerm)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
-
-        // Funções auxiliares
-        function filterByCategory(category) {
-            const allCards = document.querySelectorAll('.room-card, .service-card');
-            
-            allCards.forEach(card => {
-                if (card.getAttribute('data-category') === category) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        function showAll() {
-            const allCards = document.querySelectorAll('.room-card, .service-card');
-            
-            allCards.forEach(card => {
-                card.style.display = 'block';
-            });
-        }
-
-        function updateActiveButton(activeButton) {
-            const buttons = document.querySelectorAll('.filter-group .btn');
-            buttons.forEach(btn => {
-                btn.style.backgroundColor = ''; // Remove estilo ativo
-            });
-            activeButton.style.backgroundColor = '#2980b9'; // Estilo ativo
-        }
-
-        // Confirmação para exclusão
-        document.querySelectorAll('.btn-delete').forEach(button => {
-            button.addEventListener('click', function(e) {
+        // Smooth scroll para navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                const cardTitle = this.closest('.room-card, .service-card').querySelector('h3').textContent;
                 
-                if (confirm(`Tem certeza que deseja excluir "${cardTitle}"?`)) {
-                    // Aqui você adicionaria a lógica para excluir o item
-                    this.closest('.room-card, .service-card').style.opacity = '0.5';
-                    this.closest('.room-card, .service-card').style.pointerEvents = 'none';
-                    
-                    // Simulando exclusão após 1 segundo
-                    setTimeout(() => {
-                        alert(`"${cardTitle}" foi excluído com sucesso!`);
-                        this.closest('.room-card, .service-card').remove();
-                    }, 1000);
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
                 }
             });
         });
 
-        // Adicionar efeito de hover nos botões de ação
-        document.querySelectorAll('.btn-small').forEach(button => {
-            button.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-2px)';
+        // Ativar navegação atual
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
             });
             
-            button.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0)';
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
             });
         });
-    </script>
-</body>
-</html>
+
+        // Botões de reserva
+        document.querySelectorAll('.btn-book').forEach(button => {
+            button.addEventListener('click',
