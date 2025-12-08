@@ -8,5 +8,4 @@ router.get('/teste', controle.teste)
 router.post('/formulario', controle.formulario)
 router.get('/adm', controle.adm)
 router.get('/reserva', controle.reserva)
-router.get('/lista', controle.lista)
 export default router
