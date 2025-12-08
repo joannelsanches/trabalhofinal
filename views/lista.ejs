@@ -1,1 +1,45 @@
+<%- include("../cabecalho2.ejs") %>
 
+<h1>Acomodações e Serviços</h1>
+
+<section class="quartos">
+    <h2>Quartos Disponíveis</h2>
+
+    <div class="card-container">
+        <% for (const q of quartos) { %>
+            <div class="card">
+                <% if (q.tipquarto.img) { %>
+                    <img src="<%= q.tipquarto.img %>" alt="Foto do quarto">
+                <% } %>
+
+                <h3><%= q.tipquarto.nome %> — Nº <%= q.numero %></h3>
+
+                <p><%= q.tipquarto.descricao %></p>
+
+                <p>
+                    Diária: <strong>R$ <%= q.diaria %></strong>
+                </p>
+
+                <p>Capacidade: <%= q.capacidade %> pessoa(s)</p>
+
+                <p>Andar: <%= q.andar %></p>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+
+<section class="servicos">
+    <h2>Serviços Oferecidos</h2>
+
+    <ul>
+        <% for (const s of servicos) { %>
+            <li>
+                <strong><%= s.descricao %></strong>  
+                — R$ <%= s.valor.toFixed(2) %>
+            </li>
+        <% } %>
+    </ul>
+</section>
+
+<%- include("../rodape.ejs") %>
