@@ -80,11 +80,35 @@
             color: #fceedd;
             font-weight: 600;
         }
+
+.nav-btn {
+    background-color: #a05d2d;
+    color: #fff9f2;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 3px 6px rgba(90, 40, 10, 0.24);
+}
+
+.nav-btn:hover {
+    background-color: #c47a39;
+    box-shadow: 0 4px 10px rgba(90, 40, 10, 0.35);
+    transform: translateY(-2px);
+}
+
+.nav-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 4px rgba(90, 40, 10, 0.2);
+}
     </style>
 </head>
 
 <body>
-<a href="/" class="btn"><i class="fa fa-home" >=</i></a>
+<button class="nav-btn" onclick="window.location.href='/lista'">=</button>
     <div class="topo">
         <h2>Quartos e Serviços</h2>
     </div>
