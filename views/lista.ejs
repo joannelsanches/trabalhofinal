@@ -1,105 +1,120 @@
-<%-include('../cabecalho2.ejs')%>
-<style>
-    /* Estilos básicos para melhorar a apresentação ao usuário final */
-    .section-title {
-        border-bottom: 2px solid #007bff;
-        padding-bottom: 5px;
-        margin-top: 40px;
-        margin-bottom: 20px;
-        color: #333;
-    }
-    .info-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 30px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
-    .info-table th, .info-table td {
-        padding: 12px 15px;
-        border: 1px solid #e0e0e0;
-        text-align: left;
-    }
-    .info-table th {
-        background-color: #007bff;
-        color: white;
-        font-weight: bold;
-    }
-    .room-image {
-        max-width: 120px;
-        height: 80px;
-        object-fit: cover;
-        border-radius: 4px;
-        display: block;
-    }
-    .table-row-description {
-        font-size: 0.9em;
-        color: #555;
-    }
-</style>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Quartos e Serviços</title>
 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fafafa;
+            margin: 0;
+            padding: 0;
+        }
 
-<h1>Acomodações e Facilidades</h1>
+        .topo {
+            background-color: #2459A0;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
 
-<h2 class="section-title">Tipos de Quarto</h2>
-<table class="info-table">
-    <thead>
-        <tr>
-            <th>Nome</th>
-            <th>Descrição</th>
-            <th>Diária Mínima Estimada*</th>
-            <th>Imagem</th>
-        </tr>
-    </thead>
-    <tbody>
-        <% // A variável TiposDeQuarto deve conter a lista dos modelos Tipquarto %>
-        <% if (typeof TiposDeQuarto !== 'undefined' && TiposDeQuarto.length > 0) { %>
-            <% for (const tipo of TiposDeQuarto) { %>
-            <tr>
-                <td>**<%=tipo.nome%>**</td>
-                <td class="table-row-description"><%=tipo.descricao%></td>
-                <td>A consultar</td> 
-                <td>
-                    <% if (tipo.img) { %>
-                        <img src="<%=tipo.img%>" alt="Imagem do quarto <%=tipo.nome%>" class="room-image">
-                    <% } else { %>
-                        Sem imagem
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        h1 {
+            margin-top: 40px;
+            color: #333;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            width: 280px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+            padding: 20px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        hr {
+            margin: 50px 0;
+        }
+
+        ul li {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 60px;
+            background-color: #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topo">
+        <h2>Hotel Harmonia Azul</h2>
+    </div>
+
+    <div class="container">
+
+        <h1>Quartos disponíveis 🛏️</h1>
+
+        <div class="cards">
+            <% quartos.forEach(q => { %>
+                <div class="card">
+                    <% if(q.tipquarto.img) { %>
+                        <img src="<%= q.tipquarto.img %>" alt="Imagem do quarto">
                     <% } %>
-                </td>
-            </tr>
-            <% } %>
-        <% } else { %>
-            <tr>
-                <td colspan="4">Nenhum tipo de quarto disponível para visualização.</td>
-            </tr>
-        <% } %>
-    </tbody>
-</table>
 
-<p style="font-size: 0.8em; color: #777;">*Os valores de diária são baseados em disponibilidade e podem variar. Consulte para obter o valor exato.</p>
+                    <h2><%= q.tipquarto.nome %></h2>
 
-<h2 class="section-title">Serviços Adicionais</h2>
-<table class="info-table">
-    <thead>
-        <tr>
-            <th>Serviço</th>
-            <th>Valor Estimado</th>
-        </tr>
-    </thead>
-    <tbody>
-        <% // A variável Servicos deve conter a lista dos modelos Servico %>
-        <% if (typeof Servicos !== 'undefined' && Servicos.length > 0) { %>
-            <% for (const servico of Servicos) { %>
-            <tr>
-                <td>**<%=servico.descricao%>**</td>
-                <td>R$ <%=servico.valor.toFixed(2).replace('.', ',')%></td>
-            </tr>
-            <% } %>
-        <% } else { %>
-            <tr>
-                <td colspan="2">Nenhum serviço extra listado no momento.</td>
-            </tr>
-        <% } %>
-    </tbody>
-</table>
+                    <p><strong>Descrição:</strong> <%= q.tipquarto.descricao %></p>
+                    <p><strong>Número:</strong> <%= q.numero %></p>
+                    <p><strong>Andar:</strong> <%= q.andar %></p>
+                    <p><strong>Capacidade:</strong> <%= q.capacidade %> hóspedes</p>
+                    <p><strong>Diária:</strong> R$ <%= q.diaria.toFixed(2) %></p>
+                </div>
+            <% }) %>
+        </div>
 
-<%-include('../rodape.ejs')%>
+        <hr>
+
+        <h1>Serviços oferecidos 🧼🍽️</h1>
+
+        <ul>
+            <% servicos.forEach(s => { %>
+                <li>
+                    <strong><%= s.descricao %></strong> — R$ <%= s.valor.toFixed(2) %>
+                </li>
+            <% }) %>
+        </ul>
+
+    </div>
+
+    <footer>
+        Página pública — Apenas exibição ✨  
+        Visite-nos presencialmente!
+    </footer>
+
+</body>
+</html>
