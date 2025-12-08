@@ -4,7 +4,7 @@ import Servico from '../models/Servico.js';
 
 const router = express.Router();
 
-router.get('/acomodacoes', async (req, res) => {
+router.get('/lista', async (req, res) => {
 
     const quartos = await Quarto.find({}).populate("tipquarto");
     const servicos = await Servico.find({});
