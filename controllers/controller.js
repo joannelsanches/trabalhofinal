@@ -20,6 +20,9 @@
         this.reserva = async (req, res) => {
           res.render('reserva')
         };
+        this.lista = async (req, res) => {
+          res.render('lista')
+        };
     }
  }
 
