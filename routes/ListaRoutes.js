@@ -1,10 +1,9 @@
 import express from 'express';
+const router = express.Router();
 import Quarto from '../models/Quarto.js';
 import Servico from '../models/Servico.js';
 
-const router = express.Router();
-
-router.get('/lista', async (req, res) => {
+router.get('views/lista', async (req, res) => {
 
     const quartos = await Quarto.find({}).populate("tipquarto");
     const servicos = await Servico.find({});
