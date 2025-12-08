@@ -101,3 +101,34 @@
                     <% } %>
 
                     <h2><%= q.tipquarto.nome %></h2>
+
+                    <p><strong>Descrição:</strong> <%= q.tipquarto.descricao %></p>
+                    <p><strong>Número:</strong> <%= q.numero %></p>
+                    <p><strong>Andar:</strong> <%= q.andar %></p>
+                    <p><strong>Capacidade:</strong> <%= q.capacidade %> hóspedes</p>
+                    <p><strong>Diária:</strong> R$ <%= q.diaria.toFixed(2) %></p>
+                </div>
+            <% }) %>
+        </div>
+
+        <hr>
+
+        <h1>Serviços oferecidos 🧼🍽️</h1>
+
+        <ul>
+            <% servicos.forEach(s => { %>
+                <li>
+                    <strong><%= s.descricao %></strong> — R$ <%= s.valor.toFixed(2) %>
+                </li>
+            <% }) %>
+        </ul>
+
+    </div>
+
+    <footer>
+        Página pública — Apenas exibição ✨  
+        Venha caminhar entre folhas caídas no jardim 🍁
+    </footer>
+
+</body>
+</html>
