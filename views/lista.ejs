@@ -6,17 +6,20 @@
 
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #fafafa;
+            font-family: "Segoe UI", sans-serif;
+            background-color: #fff7e8; /* tom creme outonal */
             margin: 0;
             padding: 0;
+            color: #5a3b29;
         }
 
         .topo {
-            background-color: #2459A0;
-            color: white;
-            padding: 20px;
+            background-color: #8b4a19; /* marrom queimado */
+            color: #fceedd;
+            padding: 25px;
             text-align: center;
+            font-size: 26px;
+            letter-spacing: 1px;
         }
 
         .container {
@@ -26,7 +29,8 @@
 
         h1 {
             margin-top: 40px;
-            color: #333;
+            color: #8b4a19;
+            font-size: 32px;
         }
 
         .cards {
@@ -38,33 +42,43 @@
 
         .card {
             width: 280px;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+            background-color: #fffaf3;
+            border-radius: 12px;
+            box-shadow: 0px 2px 8px rgba(139, 74, 25, 0.25);
             padding: 20px;
+            border: 1px solid rgba(139, 74, 25, 0.15);
         }
 
         .card img {
             width: 100%;
             height: 160px;
-            border-radius: 10px;
+            border-radius: 12px;
             object-fit: cover;
+            border: 2px solid #ecc79b;
         }
 
         hr {
             margin: 50px 0;
+            border: none;
+            border-top: 2px dashed #c28e55;
         }
 
         ul li {
-            font-size: 18px;
-            margin-bottom: 8px;
+            font-size: 19px;
+            margin-bottom: 10px;
+            background-color: #f9e2c7;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border-left: 6px solid #c47a35;
         }
 
         footer {
             text-align: center;
-            padding: 15px;
-            margin-top: 60px;
-            background-color: #eee;
+            padding: 18px;
+            margin-top: 70px;
+            background-color: #f0d8bc;
+            color: #5a3b29;
+            font-weight: 600;
         }
     </style>
 </head>
@@ -72,12 +86,12 @@
 <body>
 
     <div class="topo">
-        <h2>Alphínia Palace</h2>
+        <h2>Alphínia Palace 🍂</h2>
     </div>
 
     <div class="container">
 
-        <h1>Quartos disponíveis 🛏️</h1>
+        <h1>Quartos disponíveis 🛏️🍁</h1>
 
         <div class="cards">
             <% quartos.forEach(q => { %>
@@ -87,34 +101,3 @@
                     <% } %>
 
                     <h2><%= q.tipquarto.nome %></h2>
-
-                    <p><strong>Descrição:</strong> <%= q.tipquarto.descricao %></p>
-                    <p><strong>Número:</strong> <%= q.numero %></p>
-                    <p><strong>Andar:</strong> <%= q.andar %></p>
-                    <p><strong>Capacidade:</strong> <%= q.capacidade %> hóspedes</p>
-                    <p><strong>Diária:</strong> R$ <%= q.diaria.toFixed(2) %></p>
-                </div>
-            <% }) %>
-        </div>
-
-        <hr>
-
-        <h1>Serviços oferecidos 🧼🍽️</h1>
-
-        <ul>
-            <% servicos.forEach(s => { %>
-                <li>
-                    <strong><%= s.descricao %></strong> — R$ <%= s.valor.toFixed(2) %>
-                </li>
-            <% }) %>
-        </ul>
-
-    </div>
-
-    <footer>
-        Página pública — Apenas exibição ✨  
-        Visite-nos presencialmente!
-    </footer>
-
-</body>
-</html>
