@@ -1,5 +1,5 @@
 <%-include('../cabecalho2.ejs')%>
-<h1>Quartos</h1>
+<h1>Listagem dos Quartos</h1>
 <div>
     <form method="post">
         <input type="text" name="filtro" placeholder="Digite o número do quarto...">
@@ -22,8 +22,6 @@
         <td>R$ <%=quarto.diaria%></td>
         <td><%=quarto.tipquarto.nome%></td>
         <td>
-            <a href="/quarto/edt/<%=quarto._id%>" class="btn edit">Editar</a>
-            <a href="/quarto/del/<%=quarto._id%>" class="btn delete">Excluir</a>
         </td>
     </tr>
     <% } %>
