@@ -8,7 +8,7 @@ router.get('views/lista', async (req, res) => {
     const quartos = await Quarto.find({}).populate("tipquarto");
     const servicos = await Servico.find({});
 
-    res.render("/lista", {
+    res.render("views/lista", {
         quartos: quartos,
         servicos: servicos
     });
