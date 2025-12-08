@@ -1,45 +1,105 @@
-<%- include("../cabecalho2.ejs") %>
+<%-include('../cabecalho2.ejs')%>
+<style>
+    /* Estilos básicos para melhorar a apresentação ao usuário final */
+    .section-title {
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 5px;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .info-table th, .info-table td {
+        padding: 12px 15px;
+        border: 1px solid #e0e0e0;
+        text-align: left;
+    }
+    .info-table th {
+        background-color: #007bff;
+        color: white;
+        font-weight: bold;
+    }
+    .room-image {
+        max-width: 120px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 4px;
+        display: block;
+    }
+    .table-row-description {
+        font-size: 0.9em;
+        color: #555;
+    }
+</style>
 
-<h1>Acomodações e Serviços</h1>
 
-<section class="quartos">
-    <h2>Quartos Disponíveis</h2>
+<h1>Acomodações e Facilidades</h1>
 
-    <div class="card-container">
-        <% for (const q of quartos) { %>
-            <div class="card">
-                <% if (q.tipquarto.img) { %>
-                    <img src="<%= q.tipquarto.img %>" alt="Foto do quarto">
-                <% } %>
-
-                <h3><%= q.tipquarto.nome %> — Nº <%= q.numero %></h3>
-
-                <p><%= q.tipquarto.descricao %></p>
-
-                <p>
-                    Diária: <strong>R$ <%= q.diaria %></strong>
-                </p>
-
-                <p>Capacidade: <%= q.capacidade %> pessoa(s)</p>
-
-                <p>Andar: <%= q.andar %></p>
-            </div>
+<h2 class="section-title">Tipos de Quarto</h2>
+<table class="info-table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Diária Mínima Estimada*</th>
+            <th>Imagem</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% // A variável TiposDeQuarto deve conter a lista dos modelos Tipquarto %>
+        <% if (typeof TiposDeQuarto !== 'undefined' && TiposDeQuarto.length > 0) { %>
+            <% for (const tipo of TiposDeQuarto) { %>
+            <tr>
+                <td>**<%=tipo.nome%>**</td>
+                <td class="table-row-description"><%=tipo.descricao%></td>
+                <td>A consultar</td> 
+                <td>
+                    <% if (tipo.img) { %>
+                        <img src="<%=tipo.img%>" alt="Imagem do quarto <%=tipo.nome%>" class="room-image">
+                    <% } else { %>
+                        Sem imagem
+                    <% } %>
+                </td>
+            </tr>
+            <% } %>
+        <% } else { %>
+            <tr>
+                <td colspan="4">Nenhum tipo de quarto disponível para visualização.</td>
+            </tr>
         <% } %>
-    </div>
-</section>
+    </tbody>
+</table>
 
+<p style="font-size: 0.8em; color: #777;">*Os valores de diária são baseados em disponibilidade e podem variar. Consulte para obter o valor exato.</p>
 
-<section class="servicos">
-    <h2>Serviços Oferecidos</h2>
-
-    <ul>
-        <% for (const s of servicos) { %>
-            <li>
-                <strong><%= s.descricao %></strong>  
-                — R$ <%= s.valor.toFixed(2) %>
-            </li>
+<h2 class="section-title">Serviços Adicionais</h2>
+<table class="info-table">
+    <thead>
+        <tr>
+            <th>Serviço</th>
+            <th>Valor Estimado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% // A variável Servicos deve conter a lista dos modelos Servico %>
+        <% if (typeof Servicos !== 'undefined' && Servicos.length > 0) { %>
+            <% for (const servico of Servicos) { %>
+            <tr>
+                <td>**<%=servico.descricao%>**</td>
+                <td>R$ <%=servico.valor.toFixed(2).replace('.', ',')%></td>
+            </tr>
+            <% } %>
+        <% } else { %>
+            <tr>
+                <td colspan="2">Nenhum serviço extra listado no momento.</td>
+            </tr>
         <% } %>
-    </ul>
-</section>
+    </tbody>
+</table>
 
-<%- include("../rodape.ejs") %>
+<%-include('../rodape.ejs')%>
